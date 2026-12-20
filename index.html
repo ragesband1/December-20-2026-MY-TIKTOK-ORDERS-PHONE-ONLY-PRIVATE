@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MY TIKTOK ORDERS - PHONE ONLY - PRIVATE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://picsum.photos; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02010a;color:#fff;font-family:Arial;padding:12px;overflow-x:hidden;transition:.5s}
+body.vr{transform:perspective(1000px) rotateY(6deg) scale(.98)}
+h1{text-align:center;font-size:20px}h1 span{color:#00ff00}
+button{padding:12px;border-radius:12px;border:0;font-weight:bold;cursor:pointer;background:#00ff00;color:#000;margin:4px;width:100%}.b2{background:#ffd600}.b3{background:#ff2d78;color:#fff}.b4{background:#00e5ff;color:#000}
+input,select{width:100%;padding:13px;border-radius:12px;border:0;margin:4px 0;font-size:15px}
+.card{background:#111133cc;border:2px solid #00ff00;border-radius:16px;padding:14px;margin:10px 0}
+.hidden{display:none}
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,rgba(0,255,255,.25),rgba(255,0,255,.25),rgba(0,255,0,.2));filter:blur(20px);animation:aurora 5s infinite alternate}@keyframes aurora{to{filter:blur(30px) hue-rotate(140deg)}}
+#camelot{position:fixed;bottom:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#00ff00,#ffd600,#ff2d78,#00e5ff);animation:camelot 2s linear infinite}@keyframes camelot{to{filter:hue-rotate(360deg)}}
+#speech{background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center;font-weight:bold}
+#dialogOverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
+#dialogBox{background:#111133;border:3px solid #00ff00;border-radius:18px;padding:16px;width:100%;max-width:420px;text-align:center;transition:.3s}
+#dialogBox.shatter{animation:shatter .5s forwards}@keyframes shatter{to{transform:scale(1.4) rotate(25deg);opacity:0;filter:blur(10px)}}
+#dog{font-size:60px;text-align:center}
+.stamp{font-size:11px;color:#ffd600;font-weight:bold}
+</style></head><body>
+<div id="aurora"></div><div id="camelot"></div>
+
+<div id="pcBlock" class="hidden" style="position:relative;z-index:10;text-align:center;padding:40px 10px">
+<h1>🚫 PHONE ONLY<br><span>HINDI PWDE SA COMPUTER</span></h1>
+<p>Itong website na to, phone lang. Pag sa PC, hindi gagana.<br>Copy-paste mo link na to sa phone mo lang.</p>
+<button onclick="speakPC()">🔊 AI VOICE</button>
+</div>
+
+<div id="dialogOverlay" class="hidden" onclick="shatterDialog(event)">
+<div id="dialogBox" onclick="event.stopPropagation()">
+<h2>🔒 ENTER PASSWORD</h2>
+<p style="font-size:12px">What is the password? •••••••• — ako lang nakakaalam, not visible, walang makakakita</p>
+<input type="password" id="pwInput" placeholder="••••••••" style="letter-spacing:10px;text-align:center">
+<button onclick="unlockDialog()">🔓 UNLOCK</button>
+<p id="pwMsg" style="font-size:12px;color:#ff2d78">Pag mali, hindi masasave. Ako lang pwede makaalam.</p>
+<p style="font-size:11px">Pag ni-click mo sa labas, watak-watak yung dialog box parang bomba, mawawala.</p>
+</div>
+</div>
+
+<div id="main" style="position:relative;z-index:10" class="hidden">
+<h1>🛒 MY TIKTOK ORDERS<br><span>PHONE ONLY • LINK TOTAL ORDER EXTRACTION CART</span></h1>
+<div id="dog">🐶👹⚡</div>
+<div id="speech">Hi Lodi! Ako si AI + Doom Voice! Phone only to! Paste mo sarili mong TikTok order link mo, ako magco-compute!</div>
+<div style="text-align:center">
+<button onclick="speakMain()">🔊 AI VOICE + DOOM</button>
+<button class="b2" onclick="toggleVR()">🥽 VR 3D / 4DX</button>
+<button onclick="toggleMusic()">🎵 MUSIC: DOOM</button>
+<button class="b3" onclick="showDialog('delete')">🗑️ DELETE NEEDS PASSWORD</button>
+</div>
+
+<div class="card">
+<h2>📋 ADD MY OWN TIKTOK ORDER - PHONE ONLY</h2>
+<p style="font-size:12px">Paste mo dito <b>sarili mong TikTok order link mo lang</b>. Pag hindi TikTok link, hindi magre-respond si AI. Pag PC ka, hindi rin gagana. Take note.</p>
+<input id="orderLink" placeholder="Paste TikTok order link mo dito - phone only">
+<input id="orderName" placeholder="Ano binili mo? Hal. Shoes, Hoodie">
+<input id="orderPrice" type="number" placeholder="Magkano? Hal. 499">
+<select id="orderStatus"><option>To Ship</option><option>Shipped</option><option>Delivered</option><option>Future Order</option></select>
+<button onclick="askPasswordForAdd()">➕ PUBLISH ORDER - NEED PASSWORD</button>
+<p style="font-size:11px">Basta tama password, matic malalaman ni AI, compute nya, publish, may resibo ka na. Pag mali, hindi masasave.</p>
+</div>
+
+<div class="card">
+<h2>📊 TOTAL ORDERS KO - SEPARATED + TOTAL</h2>
+<div id="totalBox" style="font-size:14px;line-height:1.7"></div>
+<button class="b2" onclick="downloadReceipt()">🧾 DOWNLOAD RESIBO - TOTAL</button>
+<button class="b4" onclick="downloadReceiptSeparated()">🧾 DOWNLOAD RESIBO - SEPARATED PER ORDER</button>
+</div>
+
+<div class="card"><h2>📜 HISTORY - SAVED PERMANENTLY OFFLINE</h2>
+<div id="historyBox"></div></div>
+
+<div class="card"><h2>🗑️ DELETED HISTORY - STILL SAVED, PWEDE I-RETRIEVE</h2>
+<p style="font-size:12px">Kahit na-delete, saved pa rin sa deleted. Pag tama password, maviview mo ulit resibo mo, saka ka lang magdo-download ulit o hindi na.</p>
+<div id="deletedBox"></div></div>
+
+<div class="card"><h2>⏰ REALTIME CURRENT STAMP FOR PROOF</h2>
+<div id="stamp" class="stamp"></div>
+<button onclick="updateStamp()">🔄 UPDATE STAMP NGAYON</button>
+</div>
+</div>
+
+<script>
+// FIXED: PASSWORD MO NA TALAGA - codegeas
+let MY_PASSWORD = "codegeas";
+let pendingAction = null;
+let pendingId = null;
+let orders = JSON.parse(localStorage.getItem('myTikTokOrders') || '[]');
+let deleted = JSON.parse(localStorage.getItem('myDeletedOrders') || '[]');
+
+let isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+if(!isPhone){
+document.getElementById('pcBlock').classList.remove('hidden');
+document.getElementById('main').classList.add('hidden');
+}else{
+document.getElementById('main').classList.remove('hidden');
+}
+
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.9;u.pitch=0.6;speechSynthesis.speak(u);document.getElementById('speech').innerText=t}
+function speakPC(){speak('This is phone only! Not for computer! Copy paste this link to your phone only!')}
+function speakMain(){speak('I am Doom! Your TikTok orders are mine to protect! Phone only! Paste your own TikTok link!')}
+let actx, musicOn=false, mt;function tone(f){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();let o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g).connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.3);o.stop(actx.currentTime+.3)}catch(e){}}
+function toggleVR(){document.body.classList.toggle('vr');speak('VR 3D 4DX mode on! Avengers UI!')}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){mt=setInterval(()=>tone(Math.random()*600+150),320);speak('Doom music on!')}else clearInterval(mt)}
+
+function showDialog(action, id){
+pendingAction=action; pendingId=id||null;
+document.getElementById('dialogOverlay').classList.remove('hidden');
+document.getElementById('pwInput').value='';
+document.getElementById('pwMsg').innerText='Pag mali, hindi masasave. Ako lang pwede makaalam.';
+speak('What is the password? Only you know!');
+}
+function shatterDialog(e){
+let box=document.getElementById('dialogBox');
+box.classList.add('shatter'); tone(100); speak('Bomb! Dialog shattered! Watak watak!');
+setTimeout(()=>{document.getElementById('dialogOverlay').classList.add('hidden');box.classList.remove('shatter')},500);
+}
+function unlockDialog(){
+let v=document.getElementById('pwInput').value.trim();
+// FIXED: codegeas lang bubukas, pag hindi codegeas, hindi bubukas
+if(v!==MY_PASSWORD){
+document.getElementById('pwMsg').innerText='❌ MALI PASSWORD - Hindi codegeas yan, hindi bubukas! Hindi masasave.';
+speak('Wrong password! Not codegeas! Not opening!'); tone(120); return;
+}
+document.getElementById('dialogOverlay').classList.add('hidden');
+speak('Correct password! Codegeas correct! Doom approves!');
+if(pendingAction==='add') doAdd();
+if(pendingAction==='delete') doDeleteAll();
+if(pendingAction==='retrieve') doRetrieve();
+if(pendingAction==='deleteOne') doDeleteSingleReal(pendingId);
+}
+function askPasswordForAdd(){showDialog('add')}
+function doAdd(){
+let link=document.getElementById('orderLink').value.trim();
+if(!link.includes('tiktok.com') && !link.includes('tiktok')){speak('This link is not TikTok! I will not respond!');alert('❌ Hindi TikTok link yan. Hindi magre-respond si AI. TikTok link lang, phone only.');return}
+let name=document.getElementById('orderName').value||'TikTok Order';
+let price=parseFloat(document.getElementById('orderPrice').value||0);
+let status=document.getElementById('orderStatus').value;
+let order={id:Date.now(),link:link,name:name,price:price,status:status,time:new Date().toLocaleString()};
+orders.push(order);localStorage.setItem('myTikTokOrders',JSON.stringify(orders));
+speak('Order published! AI computed! You have receipt now!'); render(); updateStamp();
+document.getElementById('orderLink').value='';document.getElementById('orderName').value='';document.getElementById('orderPrice').value='';
+}
+function doDeleteAll(){
+if(orders.length===0) return;
+deleted=deleted.concat(orders);localStorage.setItem('myDeletedOrders',JSON.stringify(deleted));
+orders=[];localStorage.setItem('myTikTokOrders',JSON.stringify(orders));
+speak('Deleted! But still saved in deleted history!'); render();
+}
+function doRetrieve(){
+if(deleted.length===0) return;
+orders=orders.concat(deleted);deleted=[];localStorage.setItem('myTikTokOrders',JSON.stringify(orders));localStorage.setItem('myDeletedOrders',JSON.stringify(deleted));
+speak('Retrieved! Your receipt is back!'); render();
+}
+function deleteSingle(id){showDialog('deleteOne', id)}
+function doDeleteSingleReal(id){
+let idx=orders.findIndex(o=>o.id===id);
+if(idx>-1){let item=orders.splice(idx,1)[0];deleted.push(item);localStorage.setItem('myTikTokOrders',JSON.stringify(orders));localStorage.setItem('myDeletedOrders',JSON.stringify(deleted));render();speak('Deleted one, but still saved in deleted!')}
+}
+function render(){
+let total=orders.reduce((s,o)=>s+o.price,0);
+document.getElementById('totalBox').innerHTML=`Total Orders: <b>${orders.length}</b><br>Total Price: <b>₱${total.toLocaleString()}</b><br>Separated:<br>`+orders.map(o=>`• ${o.name} - ₱${o.price} - ${o.status} - ${o.time} - <a href="${o.link}" style="color:#00ff00">Link</a> <button style="width:auto;background:#ff2d78;color:#fff" onclick="deleteSingle(${o.id})">Delete This</button>`).join('<br>');
+document.getElementById('historyBox').innerHTML=orders.map(o=>`<div style="font-size:12px;border-bottom:1px solid #333;padding:6px">${o.time} - ${o.name} - ₱${o.price} - ${o.status}</div>`).join('')||'Wala pang orders.';
+document.getElementById('deletedBox').innerHTML=deleted.map(o=>`<div style="font-size:12px;border-bottom:1px solid #333;padding:6px">${o.time} - ${o.name} - ₱${o.price} - DELETED, pero saved pa rin</div>`).join('')||'Wala pang deleted.';
+document.getElementById('deletedBox').innerHTML+=`<br><button onclick="showDialog('retrieve')">🔄 RETRIEVE DELETED - NEED PASSWORD</button>`;
+}
+function downloadReceipt(){
+let total=orders.reduce((s,o)=>s+o.price,0);
+let txt=`MY TIKTOK ORDERS - TOTAL RECEIPT\nDate: ${new Date().toLocaleString()}\nTotal Orders: ${orders.length}\nTotal: ₱${total}\n\n`+orders.map(o=>`${o.name} - ₱${o.price} - ${o.status} - ${o.link}`).join('\n');
+downloadTxt(txt,'my-tiktok-total-receipt.txt');speak('Total receipt downloaded!');
+}
+function downloadReceiptSeparated(){
+let txt=`MY TIKTOK ORDERS - SEPARATED RECEIPT\nDate: ${new Date().toLocaleString()}\n\n`+orders.map((o,i)=>`ORDER ${i+1}\nName: ${o.name}\nPrice: ₱${o.price}\nStatus: ${o.status}\nLink: ${o.link}\nTime: ${o.time}\n---`).join('\n');
+downloadTxt(txt,'my-tiktok-separated-receipt.txt');speak('Separated receipt downloaded!');
+}
+function downloadTxt(txt,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=name;a.click()}
+function updateStamp(){document.getElementById('stamp').innerText='REALTIME STAMP: '+new Date().toLocaleString()+' - Proof: Ito orders ko dati up to future orders ko sa TikTok, phone only.'}
+updateStamp();setInterval(updateStamp,1000);render();
+</script></body></html>
